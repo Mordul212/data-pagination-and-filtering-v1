@@ -22,8 +22,8 @@ let perPage = 9; //initialize to 9 but can possibly add user selection?
 function showPage ( list , page ) { // list = student objects and page = requested page number
    const startIndex = ( page * perPage ) - perPage;
    const endIndex = page * perPage;
-   const htmlStudentListULWrapper = document.querySelector('ul.student-list');
-   htmlStudentListULWrapper = ""; // clear old data
+   let htmlStudentListULWrapper = document.querySelector('ul.student-list');
+   htmlStudentListULWrapper.innerHTML = ""; // clear old data - remember to use innerHTML
    for ( i = 0; i < list.length; i++ ) {
       if ( i >= startIndex && i < endIndex ) { // verifies perPage content count
          const htmlLIContent = `<li class="student-item cf">
@@ -36,7 +36,7 @@ function showPage ( list , page ) { // list = student objects and page = request
                <span class="date">${data[i].registered.date}</span>
             </div>
             </li>`;
-         htmlStudentListULWrapper.insertAdjacentHTML( beforeend, htmlLIContent );
+         htmlStudentListULWrapper.insertAdjacentHTML( 'beforeend', htmlLIContent );
       }
    }
 }
@@ -46,6 +46,27 @@ Create the `addPagination` function
 This function will create and insert/append the elements needed for the pagination buttons
 */
 
+function addPagination( list ) {
+   const pageButtonCount = Math.ceil( list.length / 9 ); // use .ceil to not truncate remainder
+   let pageButtonContainer = document.querySelector( 'ul.link-list' );
+   pageButtonContainer.innerHTML = ""; // clear old data
+   for ( i = 0; i < pageButtonCount; i++ ) {
+      pageButton = `<li>
+         <button type="button">${i + 1}</button>
+         </li>`;
+      pageButtonContainer.insertAdjacentHTML( 'beforeend', pageButton );
+   }
+   document.querySelector( 'ul.link-list button' ).className = 'active'; // initialize first page as 'active' for displaying
+   pageButtonContainer.addEventListener( "click", (e) => {
+      if ( e.target.tagName === 'BUTTON' ) {
+         document.querySelector( '.active' ).className = "";
+         e.target.className = "active";
+         showPage( list, e.target.innerHTML );
+      }
+   });
+}
 
 
 // Call functions
+showPage( data, 1 ); // initialize page to start of student data
+addPagination( data );
