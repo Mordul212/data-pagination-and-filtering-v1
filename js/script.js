@@ -17,8 +17,29 @@ For assistance:
 Create the `showPage` function
 This function will create and insert/append the elements needed to display a "page" of nine students
 */
+let perPage = 9; //initialize to 9 but can possibly add user selection?
 
-
+function showPage ( list , page ) { // list = student objects and page = requested page number
+   const startIndex = ( page * perPage ) - perPage;
+   const endIndex = page * perPage;
+   const htmlStudentListULWrapper = document.querySelector('ul.student-list');
+   htmlStudentListULWrapper = ""; // clear old data
+   for ( i = 0; i < list.length; i++ ) {
+      if ( i >= startIndex && i < endIndex ) { // verifies perPage content count
+         const htmlLIContent = `<li class="student-item cf">
+            <div class="student-details">
+               <img class="avatar" src=${data[i].picture.large} alt="Profile Picture">
+               <h3>${data[i].name.first} ${data[i].name.last}</h3>
+               <span class="email">${data[i].email}</span>
+            </div>
+            <div class="joined-details">
+               <span class="date">${data[i].registered.date}</span>
+            </div>
+            </li>`;
+         htmlStudentListULWrapper.insertAdjacentHTML( beforeend, htmlLIContent );
+      }
+   }
+}
 
 /*
 Create the `addPagination` function
